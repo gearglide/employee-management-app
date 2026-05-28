@@ -1,0 +1,171 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  /* ── Colors (from DESIGN_SYSTEM.md) ── */
+  --color-primary:         #1B3A6B;
+  --color-primary-dark:    #002452;
+  --color-primary-hover:   #294678;
+  --color-primary-light:   #D7E2FF;
+  --color-primary-container: #1B3A6B;
+  --color-on-primary:      #FFFFFF;
+  --color-inverse-primary: #ACC7FF;
+
+  --color-secondary:       #64748B;
+  --color-secondary-container: #D0E1FB;
+
+  --color-tertiary:        #2DD4BF;
+
+  --color-surface:         #F8F9FA;
+  --color-surface-dim:     #D9DADB;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low:    #F3F4F5;
+  --color-surface-container:        #EDEEEF;
+  --color-surface-container-high:   #E7E8E9;
+
+  --color-on-surface:      #191C1D;
+  --color-on-surface-variant: #44474F;
+  --color-inverse-surface: #2E3132;
+  --color-inverse-on-surface: #F0F1F2;
+
+  --color-outline:         #747780;
+  --color-outline-variant:  #C4C6D0;
+
+  --color-border:          #E2E8F0;
+  --color-bg:              #F8F9FA;
+  --color-card:            #FFFFFF;
+
+  --color-error:           #BA1A1A;
+  --color-error-container: #FFDAD6;
+  --color-on-error:        #FFFFFF;
+
+  --color-success:         #16A34A;
+  --color-success-bg:      #F0FDF4;
+  --color-warning:         #D97706;
+  --color-warning-bg:      #FFFBEB;
+  --color-danger:          #DC2626;
+  --color-danger-bg:       #FEF2F2;
+  --color-info:            #0284C7;
+  --color-info-bg:         #F0F9FF;
+
+  /* ── Typography ── */
+  --font-heading: 'Sora', sans-serif;
+  --font-body:    'Plus Jakarta Sans', sans-serif;
+
+  /* ── Spacing (8px grid) ── */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 40px;
+  --space-3xl: 48px;
+  --space-4xl: 64px;
+
+  /* ── Shadows ── */
+  --shadow-card:     0 2px 12px rgba(0, 0, 0, 0.07);
+  --shadow-modal:    0 10px 25px rgba(27, 58, 107, 0.10);
+  --shadow-dropdown: 0 4px 16px rgba(0, 0, 0, 0.10);
+
+  /* ── Radii ── */
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   16px;
+  --radius-xl:   24px;
+  --radius-full: 9999px;
+
+  /* ── Layout ── */
+  --sidebar-width: 240px;
+  --container-max: 1440px;
+}
+
+/* ── Reset ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--color-on-surface);
+  background-color: var(--color-surface);
+}
+
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+
+input, button, textarea, select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  line-height: 1.2;
+  overflow-wrap: break-word;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+/* ── Utility Classes ── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.text-muted {
+  color: var(--color-on-surface-variant);
+}
+
+.flex {
+  display: flex;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gap-sm { gap: var(--space-sm); }
+.gap-md { gap: var(--space-md); }
+.gap-lg { gap: var(--space-lg); }

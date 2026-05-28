@@ -1,0 +1,960 @@
+/* ══════════════════════════════════════════════════
+   HR Leave Management Page — Leaves.css
+   Design: Matches HR_HomePage layout with Sidebar/Header
+   System: Kinetic Enterprise Design System
+   ══════════════════════════════════════════════════ */
+
+/* ── Page Container ── */
+.leaves-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  animation: fadeInUp 0.4s ease;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Page Header / Breadcrumb ── */
+.leaves-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.leaves-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-outline);
+  margin-bottom: 4px;
+}
+
+.leaves-breadcrumb__active {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.leaves-title {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--color-on-surface);
+  letter-spacing: -0.02em;
+}
+
+.leaves-subtitle {
+  font-size: 14px;
+  color: var(--color-on-surface-variant);
+  line-height: 1.5;
+  max-width: 600px;
+}
+
+/* ── KPI Stat Cards Grid ── */
+.leaves-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.leaves-kpi-card {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.leaves-kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.09);
+}
+
+.leaves-kpi-card__top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.leaves-kpi-card__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.leaves-kpi-card__title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-on-surface-variant);
+}
+
+.leaves-kpi-card__value {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--color-on-surface);
+  letter-spacing: -0.02em;
+}
+
+/* ── Filter / Controls Bar ── */
+.leaves-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.leaves-filter-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-surface-container-low);
+  padding: 4px;
+  border-radius: var(--radius-full);
+}
+
+.leaves-pill {
+  padding: 8px 20px;
+  border-radius: var(--radius-full);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-on-surface-variant);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  white-space: nowrap;
+}
+
+.leaves-pill:hover {
+  color: var(--color-primary);
+  background: var(--color-surface-container-high);
+}
+
+.leaves-pill--active {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  box-shadow: 0 2px 8px rgba(27, 58, 107, 0.25);
+}
+
+.leaves-pill--active:hover {
+  background: var(--color-primary-hover);
+  color: var(--color-on-primary);
+}
+
+.leaves-pill__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 700;
+  margin-left: 6px;
+  background: rgba(255, 255, 255, 0.25);
+  color: inherit;
+}
+
+.leaves-pill:not(.leaves-pill--active) .leaves-pill__count {
+  background: var(--color-surface-container-high);
+  color: var(--color-on-surface-variant);
+}
+
+/* ── Search Box ── */
+.leaves-search-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 260px;
+}
+
+.leaves-search-wrapper svg {
+  position: absolute;
+  left: 14px;
+  color: var(--color-outline);
+  pointer-events: none;
+}
+
+.leaves-search-input {
+  width: 100%;
+  height: 40px;
+  padding: 0 16px 0 40px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-card);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-on-surface);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.leaves-search-input::placeholder {
+  color: var(--color-outline);
+}
+
+.leaves-search-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(27, 58, 107, 0.08);
+}
+
+/* ── Department Filter Dropdown ── */
+.leaves-dept-filter {
+  position: relative;
+}
+
+.leaves-dept-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-card);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-on-surface-variant);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.leaves-dept-trigger:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.leaves-dept-trigger--active {
+  border-color: var(--color-primary);
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+.leaves-dept-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 220px;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-modal);
+  z-index: 50;
+  padding: 6px;
+  animation: dropdownSlide 0.15s ease;
+}
+
+@keyframes dropdownSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.leaves-dept-option {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-on-surface);
+  background: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.leaves-dept-option:hover {
+  background: var(--color-surface-container-low);
+}
+
+.leaves-dept-option--active {
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+/* ── Main Table Card Container ── */
+.leaves-table-card {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.leaves-table-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.leaves-table-header__title {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-on-surface);
+}
+
+.leaves-table-header__subtitle {
+  font-size: 12px;
+  color: var(--color-on-surface-variant);
+  margin-top: 2px;
+}
+
+/* ── Custom Leave Table (not using DataTable for richer cells) ── */
+.leaves-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.leaves-table thead th {
+  padding: 12px 20px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-on-surface-variant);
+  background: var(--color-surface-container-low);
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+.leaves-table tbody tr {
+  border-bottom: 1px solid var(--color-border);
+  transition: background 0.15s ease;
+}
+
+.leaves-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.leaves-table tbody tr:hover {
+  background: var(--color-surface-container-low);
+}
+
+.leaves-table tbody td {
+  padding: 16px 20px;
+  font-size: 14px;
+  color: var(--color-on-surface);
+  vertical-align: middle;
+}
+
+/* ── Employee Cell (Avatar + Name + ID) ── */
+.leave-emp-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.leave-emp-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+  flex-shrink: 0;
+  letter-spacing: 0.02em;
+}
+
+.leave-emp-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.leave-emp-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-on-surface);
+}
+
+.leave-emp-id {
+  font-size: 12px;
+  color: var(--color-outline);
+  font-weight: 500;
+}
+
+/* ── Department Badge ── */
+.leave-dept-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ── Leave Type Badge ── */
+.leave-type-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 14px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.leave-type--casual {
+  background: #EFF6FF;
+  color: #2563EB;
+}
+
+.leave-type--sick {
+  background: #FEF2F2;
+  color: #DC2626;
+}
+
+.leave-type--earned {
+  background: #F0FDF4;
+  color: #16A34A;
+}
+
+/* ── Date Range Cell ── */
+.leave-date-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.leave-date-range {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-on-surface);
+}
+
+.leave-date-duration {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-outline);
+}
+
+/* ── Reason Cell ── */
+.leave-reason {
+  font-size: 13px;
+  color: var(--color-on-surface-variant);
+  max-width: 200px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: default;
+}
+
+.leave-reason-tooltip {
+  position: relative;
+}
+
+.leave-reason-tooltip:hover .leave-reason-tooltip__text {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.leave-reason-tooltip__text {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  min-width: 240px;
+  max-width: 340px;
+  padding: 10px 14px;
+  background: var(--color-inverse-surface);
+  color: var(--color-inverse-on-surface);
+  border-radius: var(--radius-md);
+  font-size: 12px;
+  line-height: 1.5;
+  box-shadow: var(--shadow-modal);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition: all 0.15s ease;
+  z-index: 40;
+  pointer-events: none;
+  white-space: normal;
+  word-break: break-word;
+}
+
+/* ── Status Badges ── */
+.leave-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.leave-status--pending {
+  background: #FFFBEB;
+  color: #D97706;
+}
+
+.leave-status--approved {
+  background: #F0FDF4;
+  color: #16A34A;
+}
+
+.leave-status--rejected {
+  background: #FEF2F2;
+  color: #DC2626;
+}
+
+/* ── Action Buttons ── */
+.leave-actions-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.leave-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.leave-action-btn--approve {
+  background: #F0FDF4;
+  color: #16A34A;
+}
+
+.leave-action-btn--approve:hover {
+  background: #16A34A;
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(22, 163, 74, 0.3);
+}
+
+.leave-action-btn--reject {
+  background: #FEF2F2;
+  color: #DC2626;
+}
+
+.leave-action-btn--reject:hover {
+  background: #DC2626;
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.3);
+}
+
+.leave-action-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.leave-processed-text {
+  font-size: 11px;
+  color: var(--color-outline);
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.3;
+}
+
+/* ── Empty State ── */
+.leaves-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 24px;
+  gap: 12px;
+}
+
+.leaves-empty-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-container-low);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-outline);
+}
+
+.leaves-empty-title {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-on-surface);
+}
+
+.leaves-empty-desc {
+  font-size: 13px;
+  color: var(--color-on-surface-variant);
+  text-align: center;
+  max-width: 320px;
+}
+
+/* ── Pagination (matching DataTable pattern) ── */
+.leaves-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-top: 1px solid var(--color-border);
+}
+
+.leaves-pagination__info {
+  font-size: 13px;
+  color: var(--color-on-surface-variant);
+}
+
+.leaves-pagination__info span {
+  font-weight: 700;
+  color: var(--color-on-surface);
+}
+
+.leaves-pagination__controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.leaves-page-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-card);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-on-surface-variant);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.leaves-page-btn:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+}
+
+.leaves-page-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.leaves-page-btn--active {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  border-color: var(--color-primary);
+}
+
+.leaves-page-btn--active:hover {
+  background: var(--color-primary-hover);
+  color: var(--color-on-primary);
+}
+
+.leaves-page-ellipsis {
+  font-size: 13px;
+  color: var(--color-outline);
+  padding: 0 4px;
+}
+
+/* ── Loading / Spinner ── */
+.leaves-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--color-border);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spinLoader 0.8s linear infinite;
+}
+
+@keyframes spinLoader {
+  to { transform: rotate(360deg); }
+}
+
+.leaves-loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 40vh;
+}
+
+.leaves-loading-state span {
+  color: var(--color-secondary);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* ── Notice Footer ── */
+.leaves-notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: var(--color-surface-container-low);
+  border-radius: var(--radius-md);
+  font-size: 12px;
+  color: var(--color-on-surface-variant);
+  line-height: 1.5;
+}
+
+.leaves-notice svg {
+  flex-shrink: 0;
+  color: var(--color-primary);
+}
+
+/* ── Responsive ── */
+@media (max-width: 1200px) {
+  .leaves-kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .leaves-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .leaves-search-wrapper {
+    min-width: unset;
+    width: 100%;
+  }
+
+  .leaves-table-card {
+    overflow-x: auto;
+  }
+
+  .leaves-table {
+    min-width: 900px;
+  }
+
+  .leaves-pagination {
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .leaves-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .leaves-filter-pills {
+    flex-wrap: wrap;
+    border-radius: var(--radius-md);
+  }
+
+  .leaves-title {
+    font-size: 22px;
+  }
+}
+
+/* --- Review Leave Modal --- */
+.review-leave-modal-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 8px 4px;
+}
+
+.review-leave-modal-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--color-border, #E2E8F0);
+}
+
+.review-leave-modal-section.reason-section {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.review-leave-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.review-leave-field-group.full-width {
+  grid-column: span 2;
+}
+
+.review-leave-label {
+  font-family: var(--font-body), sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-outline, #747780);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.review-leave-value {
+  font-family: var(--font-body), sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-on-surface, #191c1d);
+  line-height: 1.4;
+}
+
+.review-leave-days-count {
+  margin-left: 8px;
+  font-size: 12px;
+  color: var(--color-outline, #747780);
+  font-weight: 500;
+}
+
+.review-leave-reason-text {
+  font-family: var(--font-body), sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-on-surface-variant, #44474f);
+  background-color: var(--color-surface-container-low, #f3f4f5);
+  padding: 12px 16px;
+  border-radius: var(--radius-md, 8px);
+  border: 1px solid var(--color-border, #E2E8F0);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.review-leave-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 12px;
+  border-top: 1px solid var(--color-border, #E2E8F0);
+  padding-top: 20px;
+}
+
+.review-leave-actions.processed-actions {
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.processed-message {
+  font-family: var(--font-body), sans-serif;
+  font-size: 14px;
+  color: var(--color-outline, #747780);
+  margin: 0 0 4px 0;
+}
+
+.review-btn {
+  padding: 10px 20px;
+  border-radius: var(--radius-md, 8px);
+  font-family: var(--font-body), sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+  border: none;
+}
+
+.review-btn.full-width {
+  width: 100%;
+}
+
+.btn-approve {
+  background-color: #16A34A;
+  color: #FFFFFF;
+}
+
+.btn-approve:hover:not(:disabled) {
+  background-color: #15803d;
+}
+
+.btn-reject {
+  background-color: #ba1a1a;
+  color: #FFFFFF;
+}
+
+.btn-reject:hover:not(:disabled) {
+  background-color: #93000a;
+}
+
+.btn-close {
+  background-color: transparent;
+  border: 1px solid var(--color-border, #E2E8F0);
+  color: var(--color-on-surface-variant, #44474f);
+}
+
+.btn-close:hover {
+  background-color: var(--color-surface-container-low, #f3f4f5);
+}
+
+.review-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.clickable-row {
+  cursor: pointer;
+}
+
+/* Mobile responsiveness for review leave modal */
+@media (max-width: 600px) {
+  .review-leave-modal-section {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  
+  .review-leave-field-group.full-width {
+    grid-column: span 1;
+  }
+  
+  .review-leave-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .review-btn {
+    width: 100%;
+    text-align: center;
+  }
+}

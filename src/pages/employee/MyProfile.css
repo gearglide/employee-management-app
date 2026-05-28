@@ -1,0 +1,209 @@
+/* Employee Profile Styling */
+
+.my-profile-container {
+  padding: 24px;
+  max-width: var(--container-max-width, 1200px);
+  margin: 0 auto;
+  width: 100%;
+}
+
+.my-profile-title {
+  font-family: var(--font-heading), 'Sora', sans-serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--color-primary-container, #1B3A6B);
+  margin-bottom: 24px;
+}
+
+.my-profile-card {
+  background: var(--color-surface-container-lowest, #ffffff);
+  border: 1px solid var(--color-border, #E2E8F0);
+  border-radius: var(--rounded-lg, 16px);
+  padding: 40px;
+  box-shadow: var(--shadow-card, 0 2px 12px rgba(0, 0, 0, 0.07));
+  display: flex;
+  flex-direction: row;
+  gap: 48px;
+  align-items: stretch;
+}
+
+/* Left Section: Photo and Name */
+.my-profile-left {
+  flex: 0 0 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.my-profile-photo-box {
+  width: 120px;
+  height: 120px;
+  background-color: var(--color-outline-variant, #C4C6D0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  border-radius: var(--rounded-sm, 4px);
+}
+
+.my-profile-photo-box span {
+  font-family: var(--font-body), sans-serif;
+  font-size: 14px;
+  color: var(--color-on-surface-variant, #44474f);
+}
+
+.my-profile-name {
+  font-family: var(--font-heading), 'Sora', sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--color-on-surface, #191c1d);
+  margin: 0 0 6px 0;
+  line-height: 1.2;
+}
+
+.my-profile-designation {
+  font-family: var(--font-body), sans-serif;
+  font-size: 14px;
+  color: var(--color-on-secondary-container, #54647a);
+  margin: 0 0 16px 0;
+  line-height: 1.4;
+}
+
+.my-profile-status-wrapper {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.profile-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: rgba(0, 185, 166, 0.1); /* 10% opacity tertiary (Teal) */
+  color: var(--color-on-tertiary-container, #00b9a6);
+  padding: 6px 12px;
+  border-radius: var(--rounded-full, 9999px);
+  font-family: var(--font-body), sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.profile-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--rounded-full, 9999px);
+  background-color: var(--color-on-tertiary-container, #00b9a6);
+}
+
+/* Vertical Separator */
+.my-profile-divider {
+  width: 1px;
+  background-color: var(--color-border, #E2E8F0);
+  align-self: stretch;
+}
+
+/* Right Section: Details Grid */
+.my-profile-right {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.my-profile-details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px 40px;
+  width: 100%;
+}
+
+.my-profile-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.my-profile-field-label {
+  font-family: var(--font-body), sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-outline, #747780);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.my-profile-field-value {
+  font-family: var(--font-body), sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-on-surface, #191c1d);
+  line-height: 1.4;
+}
+
+/* --- Responsive Styling --- */
+
+@media (max-width: 992px) {
+  .my-profile-card {
+    gap: 32px;
+    padding: 32px;
+  }
+  
+  .my-profile-left {
+    flex: 0 0 180px;
+  }
+}
+
+@media (max-width: 768px) {
+  .my-profile-card {
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 32px;
+  }
+
+  .my-profile-left {
+    flex: none;
+    width: 100%;
+    margin-bottom: 8px;
+  }
+
+  .my-profile-divider {
+    width: 100%;
+    height: 1px;
+    margin: 8px 0;
+  }
+
+  .my-profile-right {
+    width: 100%;
+  }
+
+  .my-profile-details-grid {
+    gap: 24px 32px;
+  }
+}
+
+/* Mobile Screens down to 390px */
+@media (max-width: 480px) {
+  .my-profile-container {
+    padding: 16px;
+  }
+
+  .my-profile-card {
+    padding: 20px;
+    gap: 20px;
+  }
+
+  .my-profile-details-grid {
+    grid-template-columns: 1fr; /* Switch to single column to prevent horizontal overflow */
+    gap: 20px;
+  }
+
+  .my-profile-title {
+    font-size: 24px;
+    margin-bottom: 16px;
+  }
+
+  .my-profile-name {
+    font-size: 20px;
+  }
+}

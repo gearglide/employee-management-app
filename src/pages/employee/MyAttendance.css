@@ -1,0 +1,536 @@
+/* Employee Attendance Styles */
+
+.my-attendance-container {
+  padding: 24px;
+  max-width: var(--container-max-width, 1200px);
+  margin: 0 auto;
+  width: 100%;
+}
+
+.my-attendance-title {
+  font-family: var(--font-heading), 'Sora', sans-serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--color-primary-container, #1B3A6B);
+  margin-bottom: 24px;
+}
+
+/* Summary Stats Row */
+.my-attendance-stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.my-attendance-stat-card {
+  background: var(--color-surface-container-lowest, #ffffff);
+  border: 1px solid var(--color-border, #E2E8F0);
+  border-radius: var(--rounded-lg, 16px);
+  padding: 20px 24px;
+  box-shadow: var(--shadow-card, 0 2px 12px rgba(0, 0, 0, 0.07));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stat-card-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-card-label {
+  font-family: var(--font-body), sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-outline, #747780);
+}
+
+.stat-card-value-container {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.stat-card-number {
+  font-family: var(--font-heading), 'Sora', sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--color-on-surface, #191c1d);
+  line-height: 1;
+}
+
+.stat-card-suffix {
+  font-family: var(--font-body), sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-outline, #747780);
+}
+
+.stat-card-icon-container {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--rounded-full, 9999px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-present {
+  background-color: rgba(0, 185, 166, 0.1);
+  color: var(--color-on-tertiary-container, #00b9a6);
+}
+
+.icon-absent {
+  background-color: rgba(186, 26, 26, 0.1);
+  color: var(--color-error, #ba1a1a);
+}
+
+.icon-leave {
+  background-color: rgba(27, 58, 107, 0.1);
+  color: var(--color-primary-container, #1B3A6B);
+}
+
+/* Main Layout Grid */
+.my-attendance-main-grid {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.my-attendance-card {
+  background: var(--color-surface-container-lowest, #ffffff);
+  border: 1px solid var(--color-border, #E2E8F0);
+  border-radius: var(--rounded-lg, 16px);
+  padding: 24px;
+  box-shadow: var(--shadow-card, 0 2px 12px rgba(0, 0, 0, 0.07));
+}
+
+/* --- Calendar Card Styles --- */
+.calendar-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.calendar-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.calendar-month-title {
+  font-family: var(--font-heading), 'Sora', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-primary, #002452);
+  margin: 0;
+}
+
+.calendar-nav-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+.cal-nav-btn {
+  background: none;
+  border: none;
+  color: var(--color-outline, #747780);
+  font-size: 16px;
+  font-weight: 600;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--rounded-full, 9999px);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.cal-nav-btn:hover {
+  background-color: var(--color-surface-container-low, #f3f4f5);
+  color: var(--color-primary-container, #1B3A6B);
+}
+
+/* Calendar Grid */
+.calendar-grid-container {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.calendar-day-header-cell {
+  text-align: center;
+  font-family: var(--font-body), sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-outline, #747780);
+  padding: 4px 0;
+}
+
+.calendar-grid-cell {
+  aspect-ratio: 1;
+  border-radius: var(--rounded-md, 8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+  font-family: var(--font-body), sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-on-surface, #191c1d);
+  transition: background-color 0.15s;
+  border: 2px solid transparent;
+}
+
+.calendar-grid-cell:hover:not(.cell-empty):not(.cell-future) {
+  background-color: var(--color-surface-container-low, #f3f4f5);
+}
+
+.cell-empty {
+  cursor: default;
+}
+
+.cell-future {
+  cursor: default;
+  color: var(--color-outline-variant, #c4c6d0);
+}
+
+.cell-selected {
+  border: 2px solid var(--color-primary-container, #1B3A6B) !important;
+}
+
+.cell-today:not(.cell-selected) {
+  border: 2px solid rgba(27, 58, 107, 0.3) !important;
+}
+
+/* Cell Status States */
+.cell-present {
+  background-color: rgba(0, 185, 166, 0.1);
+  color: #008a7b;
+}
+
+.cell-absent {
+  /* Red dot below cell but base color remains neutral */
+}
+
+.cell-leave {
+  /* Blue dot below cell */
+}
+
+.cell-halfday {
+  background-color: rgba(0, 185, 166, 0.05);
+  color: var(--color-on-secondary-container, #54647a);
+}
+
+/* Dots inside cells */
+.cell-status-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: var(--rounded-full, 9999px);
+  position: absolute;
+  bottom: 4px;
+}
+
+.dot-absent {
+  background-color: var(--color-error, #ba1a1a);
+}
+
+.dot-leave {
+  background-color: var(--color-primary, #002452);
+}
+
+/* Selected Date Detail Info */
+.calendar-selected-date-info {
+  margin-top: 12px;
+  padding: 8px 12px;
+  background-color: var(--color-surface-container-low, #f3f4f5);
+  border-radius: var(--rounded-sm, 4px);
+  font-family: var(--font-body), sans-serif;
+  font-size: 12px;
+  color: var(--color-on-surface, #191c1d);
+  text-align: center;
+}
+
+/* Calendar Legend */
+.calendar-legend-container {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border, #E2E8F0);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-color-box {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--rounded-sm, 4px);
+}
+
+.box-present {
+  background-color: rgba(0, 185, 166, 0.1);
+  border: 1px solid var(--color-on-tertiary-container, #00b9a6);
+  position: relative;
+}
+
+.box-present::after {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--color-on-tertiary-container, #00b9a6);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.box-absent {
+  background-color: #ffffff;
+  border: 1px solid var(--color-error, #ba1a1a);
+  position: relative;
+}
+
+.box-absent::after {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--color-error, #ba1a1a);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.box-leave {
+  background-color: #ffffff;
+  border: 1px solid var(--color-primary, #002452);
+  position: relative;
+}
+
+.box-leave::after {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--color-primary, #002452);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.legend-label {
+  font-family: var(--font-body), sans-serif;
+  font-size: 12px;
+  color: var(--color-outline, #747780);
+}
+
+/* --- History Card Styles --- */
+.history-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.history-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.history-card-title {
+  font-family: var(--font-heading), 'Sora', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-primary, #002452);
+  margin: 0;
+}
+
+.history-view-all-btn {
+  background: none;
+  border: none;
+  color: var(--color-primary-container, #1B3A6B);
+  font-family: var(--font-body), sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.history-view-all-btn:hover {
+  text-decoration: underline;
+}
+
+.history-table-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  width: 100%;
+}
+
+.history-empty-state {
+  text-align: center;
+  padding: 40px 0;
+  font-family: var(--font-body), sans-serif;
+  font-size: 14px;
+  color: var(--color-outline, #747780);
+}
+
+.history-data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.history-data-table th {
+  font-family: var(--font-body), sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-outline, #747780);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--color-border, #E2E8F0);
+  background-color: var(--color-surface-container-low, #f3f4f5);
+}
+
+.history-data-table td {
+  font-family: var(--font-body), sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-on-surface, #191c1d);
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--color-border, #E2E8F0);
+  white-space: nowrap;
+}
+
+.history-data-table tbody tr:hover {
+  background-color: var(--color-surface-container-low, #f3f4f5);
+}
+
+.table-cell-date {
+  font-weight: 600 !important;
+}
+
+.table-cell-day {
+  color: var(--color-on-secondary-container, #54647a) !important;
+}
+
+.table-cell-time {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Badges in table */
+.status-badge-present {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: var(--rounded-full, 9999px);
+  font-size: 12px;
+  font-weight: 600;
+  background-color: rgba(0, 185, 166, 0.1);
+  color: var(--color-on-tertiary-container, #00b9a6);
+}
+
+.status-badge-leave {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: var(--rounded-full, 9999px);
+  font-size: 12px;
+  font-weight: 600;
+  background-color: rgba(27, 58, 107, 0.1);
+  color: var(--color-primary-container, #1B3A6B);
+}
+
+.status-text-absent {
+  color: var(--color-error, #ba1a1a);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+/* --- Responsive Layout Breakpoints --- */
+
+@media (max-width: 992px) {
+  .my-attendance-main-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .calendar-card {
+    max-width: 400px;
+    margin: 0 auto;
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .my-attendance-stats-row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .my-attendance-stat-card {
+    padding: 16px 20px;
+  }
+}
+
+/* Mobile Screens down to 390px */
+@media (max-width: 480px) {
+  .my-attendance-container {
+    padding: 16px;
+  }
+
+  .my-attendance-title {
+    font-size: 24px;
+    margin-bottom: 16px;
+  }
+
+  .my-attendance-card {
+    padding: 16px;
+  }
+
+  .calendar-grid-container {
+    gap: 4px;
+  }
+
+  .calendar-grid-cell {
+    font-size: 12px;
+  }
+
+  .cell-status-dot {
+    bottom: 2px;
+    width: 3px;
+    height: 3px;
+  }
+
+  .calendar-legend-container {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .legend-color-box {
+    width: 12px;
+    height: 12px;
+  }
+
+  .legend-label {
+    font-size: 11px;
+  }
+
+  .history-data-table th, 
+  .history-data-table td {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+}
