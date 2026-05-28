@@ -38,24 +38,48 @@ export async function signIn(email, password, role) {
     }
   }
 
+  // Step 1: Authenticate with Supabase Auth
   const { data, error } = await supabase.auth.signInWithPassword({
     email: normalizedEmail,
     password
   })
 
   if (error) throw error
+  if (!data?.user) throw new Error('Sign in failed — no user returned.')
 
-  const { data: userData, error: userError } = await supabase
-    .from('employees')
-    .select('role')
-    .eq('auth_user_id', data.user.id)
-    .single()
+  // Step 2: Verify employee role with a timeout to prevent hanging
+  try {
+    const roleCheck = supabase
+      .from('employees')
+      .select('role')
+      .eq('auth_user_id', data.user.id)
+      .single()
 
-  if (userError) throw userError
+    const timeout = new Promise((_, reject) =>
+      setTimeout(() => reject(new Error('Role verification timed out. Please try again.')), 8000)
+    )
 
-  if (userData.role !== role) {
-    await signOut()
-    throw new Error('Incorrect role selected. Please choose the correct account type.')
+    const { data: userData, error: userError } = await Promise.race([roleCheck, timeout])
+
+    if (userError) {
+      console.error('Role check error:', userError)
+      await signOut()
+      throw new Error('Could not verify your role. Please contact your administrator.')
+    }
+
+    if (userData.role !== role) {
+      await signOut()
+      throw new Error('Incorrect role selected. Please choose the correct account type.')
+    }
+  } catch (err) {
+    // If it's our own thrown error, re-throw
+    if (err.message.includes('Incorrect role') || err.message.includes('timed out') || err.message.includes('Could not verify')) {
+      throw err
+    }
+    // For unexpected errors, sign out and re-throw
+    console.error('Unexpected sign-in error:', err)
+    try { await signOut() } catch (_) { /* ignore signOut errors */ }
+    throw new Error('Sign in failed. Please try again.')
   }
 
   return data

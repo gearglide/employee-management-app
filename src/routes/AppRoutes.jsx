@@ -21,9 +21,38 @@ import MyAttendance from '../pages/employee/MyAttendance'
 import MySalary from '../pages/employee/MySalary'
 import MyLeaves from '../pages/employee/MyLeaves'
 
+function LoadingScreen() {
+  return (
+    <div style={{
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      minHeight: '100vh',
+      background: 'var(--color-surface, #F8F9FA)',
+      flexDirection: 'column',
+      gap: '16px'
+    }}>
+      <div style={{
+        width: '40px',
+        height: '40px',
+        border: '3px solid var(--color-border, #E2E8F0)',
+        borderTopColor: 'var(--color-primary, #1B3A6B)',
+        borderRadius: '50%',
+        animation: 'spin 0.8s linear infinite'
+      }} />
+      <p style={{
+        color: 'var(--color-on-surface-variant, #44474F)',
+        fontSize: '14px',
+        fontFamily: 'var(--font-body, sans-serif)'
+      }}>Loading...</p>
+      <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
+    </div>
+  )
+}
+
 function PublicRoute() {
   const { user, loading } = useAuth()
-  if (loading) return null
+  if (loading) return <LoadingScreen />
   if (user) {
     return <Navigate to={user.role === 'hr' ? '/hr' : '/employee'} replace />
   }
@@ -32,7 +61,7 @@ function PublicRoute() {
 
 function ProtectedRoute({ allowedRole }) {
   const { user, loading } = useAuth()
-  if (loading) return null
+  if (loading) return <LoadingScreen />
   if (!user) return <Navigate to="/signin" replace />
   if (user.role !== allowedRole) {
     return <Navigate to={user.role === 'hr' ? '/hr' : '/employee'} replace />
@@ -81,3 +110,4 @@ export default function AppRoutes() {
     </BrowserRouter>
   )
 }
+

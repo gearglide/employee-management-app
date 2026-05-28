@@ -209,10 +209,16 @@ export const mockSupabase = {
       const users = JSON.parse(localStorage.getItem('peopledesk_mock_auth_users') || '[]')
       let user = users.find(u => u.email.toLowerCase() === emailLower && u.password === password)
 
-      // Handle default/seeded HR-001 account if it matches and isn't present
-      if (!user && employeeId === 'hr-001' && password === 'admin123') {
+      // Handle default/seeded HR accounts if they match and aren't present
+      const isDefaultHR = (
+        (employeeId === 'hr-001' && password === 'admin123') ||
+        (employeeId === 'admin' && password === 'admin123')
+      )
+
+      if (!user && isDefaultHR) {
+        const mockUserId = employeeId === 'admin' ? 'mock-user-admin' : 'mock-user-hr001'
         const newUser = {
-          id: 'mock-user-hr001',
+          id: mockUserId,
           email,
           password
         }
@@ -221,17 +227,18 @@ export const mockSupabase = {
 
         // Create the corresponding employees table entry
         const employees = JSON.parse(localStorage.getItem('peopledesk_employees') || '[]')
-        if (!employees.find(e => e.employee_id.toLowerCase() === 'hr-001')) {
+        const empId = employeeId === 'admin' ? 'ADMIN-001' : 'HR-001'
+        if (!employees.find(e => e.auth_user_id === mockUserId)) {
           employees.push({
-            id: 'mock-emp-hr001',
-            employee_id: 'HR-001',
+            id: 'mock-emp-' + employeeId,
+            employee_id: empId,
             full_name: 'Admin HR',
             department_id: 'dept-1', // DEPT-HR
             designation: 'HR Manager',
             base_salary: 60000,
             date_of_joining: new Date().toISOString().split('T')[0],
             role: 'hr',
-            auth_user_id: 'mock-user-hr001',
+            auth_user_id: mockUserId,
             created_at: new Date().toISOString()
           })
           localStorage.setItem('peopledesk_employees', JSON.stringify(employees))
