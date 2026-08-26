@@ -1,6 +1,6 @@
-# PeopleDesk Employee Management App
+# Worksync Pro Employee Management App
 
-PeopleDesk is a web-based employee management system built with React, Vite, and Supabase. It is designed to help small and medium-sized organizations manage employee records, departments, attendance, leave requests, and payroll from one simple interface.
+Worksync Pro is a web-based employee management system built with React, Vite, and Supabase. It is designed to help small and medium-sized organizations manage employee records, departments, attendance,[...]
 
 ## Overview
 
@@ -134,4 +134,4 @@ This project includes additional documentation in:
 
 ## Summary
 
-PeopleDesk is a practical and focused HR management solution for teams that want a simple, browser-based tool to manage core employee operations without relying on heavy enterprise software.
+Worksync Pro is a practical and focused HR management solution for teams that want a simple, browser-based tool to manage core employee operations without relying on heavy enterprise software.
